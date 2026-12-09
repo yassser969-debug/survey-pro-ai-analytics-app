@@ -1,11 +1,25 @@
-import io
-import re
-from collections import Counter
-from pathlib import Path
+import html
 
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+
+from analytics import (
+    alpha_label,
+    build_export_workbook,
+    categorical_columns,
+    clean_dataset_name,
+    coerce_numeric_series,
+    column_profile,
+    cronbach_alpha,
+    distribution_for_comparison,
+    likely_text_columns,
+    make_unique_name,
+    numeric_columns,
+    read_tabular_file,
+    summary_table,
+    text_keywords,
+)
 
 try:
     from openai import OpenAI
@@ -312,65 +326,9 @@ CUSTOM_CSS = """
 
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
-STOPWORDS = set("""
-the and to of in a an is are was were for with on at by from this that these those it as be or if yes no not i you we they he she them their our your about into can could should would there here very more most less also have has had do does did because than then so such using use used assessment speaking course feedback formative summative learning teaching survey response responses question questions dataset data file files
-""".split())
-
-
-def clean_dataset_name(filename: str) -> str:
-    name = Path(filename).stem
-    name = re.sub(r"[_\-]+", " ", name)
-    name = re.sub(r"\s+", " ", name).strip()
-    return name.title() or "Dataset"
-
-
-def make_unique_name(base_name: str, existing: dict) -> str:
-    if base_name not in existing:
-        return base_name
-    counter = 2
-    while f"{base_name} ({counter})" in existing:
-        counter += 1
-    return f"{base_name} ({counter})"
-
-
-def make_unique_columns(columns):
-    cleaned = (
-        pd.Series(columns)
-        .astype(str)
-        .str.replace("\xa0", "", regex=False)
-        .str.strip()
-        .replace("", "Unnamed")
-        .tolist()
-    )
-    seen = {}
-    result = []
-    for col in cleaned:
-        seen[col] = seen.get(col, 0) + 1
-        result.append(col if seen[col] == 1 else f"{col}_{seen[col]}")
-    return result
-
-
-def clean_dataframe(df: pd.DataFrame) -> pd.DataFrame:
-    df = df.copy()
-    df.columns = make_unique_columns(df.columns)
-    return df
-
-
 @st.cache_data(show_spinner=False)
 def load_uploaded_file(file_name: str, file_bytes: bytes) -> pd.DataFrame:
-    lower_name = file_name.lower()
-    buffer = io.BytesIO(file_bytes)
-    if lower_name.endswith(".csv"):
-        try:
-            df = pd.read_csv(buffer)
-        except UnicodeDecodeError:
-            buffer.seek(0)
-            df = pd.read_csv(buffer, encoding="latin-1")
-    elif lower_name.endswith((".xlsx", ".xls")):
-        df = pd.read_excel(buffer)
-    else:
-        raise ValueError("Unsupported file type")
-    return clean_dataframe(df)
+    return read_tabular_file(file_name, file_bytes)
 
 
 def build_datasets(uploaded_files):
@@ -379,6 +337,9 @@ def build_datasets(uploaded_files):
         try:
             file_bytes = uploaded_file.getvalue()
             df = load_uploaded_file(uploaded_file.name, file_bytes)
+            if df.empty:
+                st.warning(f"{uploaded_file.name} contains no data rows and was skipped.")
+                continue
             base_name = clean_dataset_name(uploaded_file.name)
             dataset_name = make_unique_name(base_name, datasets)
             datasets[dataset_name] = {
@@ -389,86 +350,6 @@ def build_datasets(uploaded_files):
         except Exception as error:
             st.error(f"Could not load {uploaded_file.name}: {error}")
     return datasets
-
-
-def coerce_numeric_series(series: pd.Series) -> pd.Series:
-    return pd.to_numeric(series, errors="coerce")
-
-
-def numeric_columns(df: pd.DataFrame):
-    cols = []
-    for col in df.columns:
-        converted = coerce_numeric_series(df[col])
-        if converted.notna().sum() >= 2:
-            cols.append(col)
-    return cols
-
-
-def categorical_columns(df: pd.DataFrame, max_unique=40):
-    cols = []
-    for col in df.columns:
-        unique_count = df[col].nunique(dropna=True)
-        if 1 < unique_count <= max_unique:
-            cols.append(col)
-    return cols
-
-
-def likely_text_columns(df: pd.DataFrame):
-    cols = []
-    for col in df.columns:
-        s = df[col].dropna().astype(str)
-        if s.empty:
-            continue
-        avg_len = s.str.len().mean()
-        unique_ratio = s.nunique() / max(len(s), 1)
-        if avg_len > 25 or unique_ratio > 0.65:
-            cols.append(col)
-    return cols
-
-
-def summary_table(df: pd.DataFrame, column: str) -> pd.DataFrame:
-    data = df[column].fillna("Missing").astype(str).str.strip()
-    counts = data.value_counts(dropna=False)
-    total = max(len(df), 1)
-    return pd.DataFrame({
-        "Response": counts.index,
-        "Count": counts.values,
-        "Percentage": (counts.values / total * 100).round(1),
-    })
-
-
-def cronbach_alpha(data: pd.DataFrame):
-    data = data.apply(pd.to_numeric, errors="coerce").dropna()
-    k = data.shape[1]
-    if k < 2 or len(data) < 2:
-        return None, len(data), k
-    item_var = data.var(axis=0, ddof=1)
-    total_var = data.sum(axis=1).var(ddof=1)
-    if total_var == 0 or pd.isna(total_var):
-        return None, len(data), k
-    alpha = (k / (k - 1)) * (1 - item_var.sum() / total_var)
-    return float(alpha), len(data), k
-
-
-def alpha_label(alpha):
-    if alpha is None:
-        return "Not enough valid data"
-    if alpha >= 0.90:
-        return "Excellent reliability"
-    if alpha >= 0.80:
-        return "Good reliability"
-    if alpha >= 0.70:
-        return "Acceptable reliability"
-    if alpha >= 0.60:
-        return "Questionable reliability"
-    return "Poor reliability"
-
-
-def text_keywords(series: pd.Series, top_n=20):
-    text = " ".join(series.dropna().astype(str).tolist()).lower()
-    words = re.findall(r"[a-zA-Z]{3,}", text)
-    words = [word for word in words if word not in STOPWORDS]
-    return pd.DataFrame(Counter(words).most_common(top_n), columns=["Keyword", "Count"])
 
 
 def get_api_key() -> str:
@@ -527,9 +408,9 @@ def metric_card(title, value, sub=""):
     st.markdown(
         f"""
         <div class="metric-card">
-            <div class="metric-title">{title}</div>
-            <div class="metric-value">{value}</div>
-            <div class="metric-sub">{sub}</div>
+            <div class="metric-title">{html.escape(str(title))}</div>
+            <div class="metric-value">{html.escape(str(value))}</div>
+            <div class="metric-sub">{html.escape(str(sub))}</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -871,6 +752,10 @@ def ai_lab(df, name):
     selected_col = st.selectbox("Column to interpret", cols, key=f"{name}_ai_col")
     table = summary_table(df, selected_col).head(25)
     st.dataframe(table, use_container_width=True)
+    st.caption(
+        "When you press the button, the table above (values and counts, up to 25 rows) is sent to the OpenAI API. "
+        "For open-text columns this includes the raw response text."
+    )
     if st.button("Generate AI interpretation", key=f"{name}_ai_button"):
         results = table.to_string(index=False)
         with st.spinner("Generating interpretation..."):
@@ -888,25 +773,6 @@ def render_dataset_tab(dataset_name: str, df: pd.DataFrame):
     with subtabs[6]: reliability_lab(df, dataset_name)
     with subtabs[7]: text_lab(df, dataset_name)
     with subtabs[8]: ai_lab(df, dataset_name)
-
-
-def column_profile(df: pd.DataFrame, column: str) -> dict:
-    numeric = coerce_numeric_series(df[column])
-    return {
-        "Rows": int(len(df)),
-        "Valid values": int(df[column].notna().sum()),
-        "Unique values": int(df[column].nunique(dropna=True)),
-        "Numeric values": int(numeric.notna().sum()),
-        "Detected as numeric": bool(numeric.notna().sum() >= 2),
-    }
-
-
-def distribution_for_comparison(series: pd.Series, label: str) -> pd.DataFrame:
-    table = series.fillna("Missing").astype(str).str.strip().value_counts(dropna=False).reset_index()
-    table.columns = ["Value", "Count"]
-    table["Dataset column"] = label
-    table["Percentage"] = (table["Count"] / max(len(series), 1) * 100).round(1)
-    return table.head(25)
 
 
 def comparison_tab(datasets: dict):
@@ -1025,14 +891,9 @@ def export_tab(datasets: dict):
         "Download summary CSV", data=summary_df.to_csv(index=False).encode("utf-8"),
         file_name="survey_analytics_summary.csv", mime="text/csv",
     )
-    excel_buffer = io.BytesIO()
-    with pd.ExcelWriter(excel_buffer, engine="xlsxwriter") as writer:
-        summary_df.to_excel(writer, sheet_name="Summary", index=False)
-        for name, item in datasets.items():
-            safe_sheet = re.sub(r"[^A-Za-z0-9 _-]", "", name)[:31] or "Dataset"
-            item["df"].head(5000).to_excel(writer, sheet_name=safe_sheet, index=False)
+    st.caption("The Excel workbook contains a Summary sheet and the first 5,000 rows of each dataset.")
     st.download_button(
-        "Download Excel workbook", data=excel_buffer.getvalue(),
+        "Download Excel workbook", data=build_export_workbook(summary_df, datasets),
         file_name="survey_analytics_export.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     )
@@ -1068,7 +929,7 @@ if not datasets:
 st.markdown("### Loaded datasets")
 for dataset_name, item in datasets.items():
     st.markdown(
-        f"<div class='dataset-pill'>📁 {dataset_name} <span style='color:#94a3b8;'>— {item['filename']} · {item['size_kb']} KB</span></div>",
+        f"<div class='dataset-pill'>📁 {html.escape(dataset_name)} <span style='color:#94a3b8;'>— {html.escape(item['filename'])} · {item['size_kb']} KB</span></div>",
         unsafe_allow_html=True,
     )
 

@@ -1,23 +1,141 @@
-# Pro AI Survey Analytics Dashboard
+# Survey Analytics Studio
 
-A Streamlit web app for lecturer and student questionnaire analysis.
+A Streamlit application for auditing, exploring and comparing survey and tabular datasets, with reliability analysis and optional AI-assisted interpretation.
 
-## Run locally
+Built by Yasir Alotaibi as a practical analytics tool, using AI-assisted development (see [AI-assisted development](#ai-assisted-development)).
 
-```bash
-pip3 install -r requirements.txt
-python3 -m streamlit run app.py --server.port 8503
-```
+---
+
+## Overview
+
+Researchers and analysts often receive questionnaire exports as CSV or Excel files and need a quick, repeatable way to check data quality, summarise responses and test scale reliability before writing up results. This app puts those steps in one browser-based workspace without requiring SPSS or custom scripts.
+
+**Objectives**
+
+- Make the first pass over a survey dataset fast and consistent.
+- Show data-quality problems (missing values, mixed types) before analysis.
+- Provide standard descriptive and reliability statistics with transparent calculations.
+- Offer AI-written interpretation only as an optional, clearly-labelled extra.
 
 ## Features
 
-- Upload lecturer and student Excel files
-- Executive overview
-- Data quality audit
-- Single-question analysis
-- Filtered analysis
-- Crosstab analysis
-- Likert reliability analysis with Cronbach's Alpha
-- Text-response analysis
-- AI interpretation and AI report generation
-- Export Excel report
+All features below are implemented in [`app.py`](app.py) and [`analytics.py`](analytics.py).
+
+| Area | What it does |
+|---|---|
+| Multi-file upload | Upload one or more CSV / XLSX / XLS files; each becomes its own tab, named from the file name. |
+| Project overview | Rows, columns, missing cells and detected column types across all uploaded files. |
+| Data quality | Per-column detected type, missing count and %, unique values, and a missingness chart. |
+| Column inspection | Data type, non-missing count, unique count and example values per column. |
+| Charts | Frequency table and bar chart for any categorical or numeric column. |
+| Filters | Filter rows by one or more values of a column. |
+| Relationships | Scatter plot with Pearson correlation, categorical crosstab heatmap, and box plots by category. |
+| Reliability | Cronbach's alpha with interpretation band and an inter-item correlation matrix. |
+| Open-text analysis | Keyword frequency (with stop-word removal) and sample responses. |
+| Dataset comparison | Compare any column from one dataset with any column from another (means/medians or distributions). |
+| AI interpretation | Optional narrative interpretation of a column's frequency table via the OpenAI API. |
+| Export | Summary CSV and an Excel workbook (summary sheet + first 5,000 rows of each dataset). |
+
+## Technology stack
+
+Python 3.11 · Streamlit · pandas · NumPy · Plotly · openpyxl / xlrd / XlsxWriter · OpenAI Python SDK · pytest
+
+## Architecture
+
+```
+app.py              Streamlit UI: layout, tabs, charts, session handling, AI calls
+analytics.py        Pure functions: file loading/cleaning, type detection, frequency
+                    tables, Cronbach's alpha, keyword extraction, Excel export
+tests/              pytest suite for analytics.py
+sample_data/        Synthetic CSV files for trying the app
+scripts/            Script that regenerates the synthetic sample data
+```
+
+Uploaded files are held in memory for the current Streamlit session only. There is no database.
+
+## Installation
+
+Requires Python 3.10 or later.
+
+```bash
+git clone https://github.com/yassser969-debug/survey-pro-ai-analytics-app.git
+cd survey-pro-ai-analytics-app
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The app opens at `http://localhost:8501`.
+
+## Configuration
+
+AI interpretation is optional. The app works fully without it.
+
+- **Local use:** paste your own OpenAI API key into the "OpenAI API Key" field in the app. It is kept only in the current session.
+- **Deployment (e.g. Streamlit Community Cloud):** copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` (or use the host's secrets settings) and set `OPENAI_API_KEY` and `OPENAI_MODEL`. Use a model name that is available on your OpenAI account.
+
+> **Note:** if `OPENAI_API_KEY` is set in secrets, every visitor to that deployment uses that key. Only do this for private deployments, and set a spending limit on the key.
+
+Never commit `.streamlit/secrets.toml` — it is listed in `.gitignore`.
+
+## Usage
+
+1. Start the app and upload `sample_data/synthetic_student_survey.csv` and `sample_data/synthetic_lecturer_survey.csv`.
+2. Open a dataset tab → **Quality** to see missing values in the `Q3` item.
+3. **Reliability** → select the five `Q` items to compute Cronbach's alpha (complete rows only).
+4. **Text** → see keyword counts for `Open comment`.
+5. **Comparison** → compare `Q1 Satisfaction item 1` between the two datasets.
+6. **Export** → download the summary CSV or the Excel workbook.
+
+### Sample data
+
+The files in `sample_data/` are **synthetic**: generated by `scripts/generate_sample_data.py` with a fixed random seed. They do not describe real people or institutions.
+
+## Statistical notes
+
+- **Frequency tables** count missing values as `Missing`; percentages use all rows, so they sum to 100%.
+- **Cronbach's alpha** uses sample variances (n−1) and listwise deletion: `α = k/(k−1) · (1 − Σσ²ᵢ / σ²ₜₒₜₐₗ)`. It is not reported when there are fewer than two items, fewer than two complete rows, or zero total variance. Interpretation bands: ≥0.9 excellent, ≥0.8 good, ≥0.7 acceptable, ≥0.6 questionable, otherwise poor.
+- **Pearson correlation** is shown for numeric pairs with at least three complete rows. No significance tests are performed anywhere in the app; results are descriptive.
+- **Column type detection** is heuristic (e.g. a column is "numeric" if at least two values parse as numbers). Check detected types before relying on them.
+
+## Testing
+
+```bash
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+The tests check the Cronbach's alpha calculation against a hand-calculated example and the covariance-matrix formula, frequency tables, column cleaning, file loading, and Excel export. They run on every push via GitHub Actions (`.github/workflows/tests.yml`).
+
+## Privacy and AI data handling
+
+- Uploaded files are processed in memory and are not stored by the app. Hosting platforms may keep their own logs.
+- Nothing is sent to an external service unless you press an AI button. When you do, the selected column's frequency table (values and counts, up to 25 rows) and the dataset name are sent to the OpenAI API. **For open-text columns this includes raw response text.**
+- Do not upload personal, medical, financial or confidential data unless you have the right to process it and the deployment is appropriately controlled.
+- AI output can be wrong. It is instructed not to invent numbers or claim significance, but always check it against the tables.
+
+See [SECURITY.md](SECURITY.md) for reporting issues.
+
+## Known limitations
+
+- Single-user, session-only: no accounts, saved projects or database.
+- Keyword analysis supports Latin-script text only (Arabic text is not tokenised).
+- No inferential statistics (t-tests, chi-square, regression).
+- Large files are limited by Streamlit's upload size and available memory.
+
+## Project status
+
+Active portfolio project. This is the successor to the earlier prototype [survey-ai-dashboard](https://github.com/yassser969-debug/survey-ai-dashboard).
+
+## Contributing
+
+Issues and suggestions are welcome. For code changes, open a pull request with a short description and make sure `pytest` passes.
+
+## Licence
+
+Released under the [MIT License](LICENSE).
+
+## AI-assisted development
+
+This project was developed with AI coding assistants under the author's direction; the 2026 documentation, refactoring and test suite were prepared with Anthropic Claude Code. The author defined the requirements and tested the results; the code was not written entirely by hand.
