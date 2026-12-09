@@ -134,7 +134,7 @@ Issues and suggestions are welcome. For code changes, open a pull request with a
 
 ## Licence
 
-No open-source licence has been chosen yet, so default copyright applies. Please ask before reusing the code.
+Released under the [MIT License](LICENSE).
 
 ## AI-assisted development
 
