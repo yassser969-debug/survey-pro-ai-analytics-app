@@ -1,0 +1,41 @@
+Respondent ID,Role,Age group,Programme,Q1 Satisfaction item 1,Q2 Satisfaction item 2,Q3 Satisfaction item 3,Q4 Satisfaction item 4,Q5 Satisfaction item 5,Open comment
+L001,lecturer,25-34,Finance,5,4,5,4,5,Feedback arrived quickly and was easy to act on
+L002,lecturer,35-44,Business Analytics,3,4,3,3,4,
+L003,lecturer,18-24,Business Analytics,4,3,3,3,3,I would like more detailed rubrics
+L004,lecturer,18-24,Business Analytics,4,4,3,3,4,
+L005,lecturer,25-34,Finance,5,4,4,4,4,Group activities improved my confidence
+L006,lecturer,35-44,Business Analytics,5,5,5,5,5,I would like more detailed rubrics
+L007,lecturer,18-24,Finance,5,5,,5,5,
+L008,lecturer,35-44,FinTech,5,4,,4,4,Feedback arrived quickly and was easy to act on
+L009,lecturer,25-34,FinTech,4,4,4,4,5,
+L010,lecturer,35-44,FinTech,5,4,4,4,5,Group activities improved my confidence
+L011,lecturer,18-24,Finance,3,4,3,3,3,
+L012,lecturer,45+,Finance,2,2,3,3,4,
+L013,lecturer,18-24,Business Analytics,5,5,5,5,5,
+L014,lecturer,35-44,Finance,5,5,5,4,5,
+L015,lecturer,18-24,FinTech,4,4,5,5,4,
+L016,lecturer,35-44,Finance,4,5,4,4,4,Group activities improved my confidence
+L017,lecturer,18-24,FinTech,3,2,4,3,3,
+L018,lecturer,25-34,Business Analytics,2,3,3,3,2,
+L019,lecturer,35-44,Business Analytics,5,3,4,5,4,
+L020,lecturer,25-34,Finance,4,5,5,5,4,The workload felt heavy during the middle weeks
+L021,lecturer,25-34,Business Analytics,3,2,3,3,3,Feedback arrived quickly and was easy to act on
+L022,lecturer,25-34,Finance,3,3,2,4,3,More practice tasks before the final assessment would help
+L023,lecturer,18-24,FinTech,4,4,3,5,4,Clear explanations and useful examples in class
+L024,lecturer,25-34,Business Analytics,5,5,4,5,5,Group activities improved my confidence
+L025,lecturer,45+,FinTech,4,4,3,4,4,
+L026,lecturer,25-34,Business Analytics,4,4,2,3,3,Group activities improved my confidence
+L027,lecturer,35-44,Finance,4,5,4,5,5,Feedback arrived quickly and was easy to act on
+L028,lecturer,18-24,Business Analytics,4,4,5,4,5,More practice tasks before the final assessment would help
+L029,lecturer,25-34,Business Analytics,3,3,3,4,4,
+L030,lecturer,18-24,Finance,2,4,3,3,3,Clear explanations and useful examples in class
+L031,lecturer,18-24,Business Analytics,5,5,4,3,5,
+L032,lecturer,25-34,FinTech,2,3,3,4,2,More practice tasks before the final assessment would help
+L033,lecturer,18-24,Finance,3,3,3,4,4,Group activities improved my confidence
+L034,lecturer,45+,Business Analytics,4,4,3,5,3,I would like more detailed rubrics
+L035,lecturer,35-44,FinTech,3,3,5,3,4,Feedback arrived quickly and was easy to act on
+L036,lecturer,18-24,Finance,5,4,5,4,4,Clear explanations and useful examples in class
+L037,lecturer,25-34,Business Analytics,2,2,3,2,2,Group activities improved my confidence
+L038,lecturer,18-24,Finance,3,3,4,4,4,
+L039,lecturer,25-34,FinTech,4,4,4,5,4,I would like more detailed rubrics
+L040,lecturer,35-44,Finance,4,5,4,4,4,Feedback arrived quickly and was easy to act on

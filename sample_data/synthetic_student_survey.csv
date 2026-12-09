@@ -1,0 +1,121 @@
+Respondent ID,Role,Age group,Programme,Q1 Satisfaction item 1,Q2 Satisfaction item 2,Q3 Satisfaction item 3,Q4 Satisfaction item 4,Q5 Satisfaction item 5,Open comment
+S001,student,18-24,Business Analytics,4,4,5,5,4,Clear explanations and useful examples in class
+S002,student,25-34,FinTech,3,4,2,3,4,The workload felt heavy during the middle weeks
+S003,student,25-34,Business Analytics,2,2,2,2,3,I would like more detailed rubrics
+S004,student,25-34,Business Analytics,5,5,4,4,4,Feedback arrived quickly and was easy to act on
+S005,student,25-34,Business Analytics,5,4,3,4,3,Group activities improved my confidence
+S006,student,35-44,FinTech,4,4,4,3,4,Group activities improved my confidence
+S007,student,45+,Business Analytics,5,5,5,5,5,Feedback arrived quickly and was easy to act on
+S008,student,18-24,Finance,5,4,4,4,5,More practice tasks before the final assessment would help
+S009,student,25-34,Business Analytics,3,5,3,3,4,I would like more detailed rubrics
+S010,student,18-24,Finance,5,5,4,5,4,
+S011,student,45+,Finance,4,3,4,4,4,Feedback arrived quickly and was easy to act on
+S012,student,45+,Finance,4,5,5,4,5,More practice tasks before the final assessment would help
+S013,student,25-34,FinTech,5,4,5,4,4,The workload felt heavy during the middle weeks
+S014,student,35-44,FinTech,4,4,5,3,4,I would like more detailed rubrics
+S015,student,25-34,Finance,2,3,4,4,3,Group activities improved my confidence
+S016,student,35-44,Business Analytics,1,1,1,1,1,The workload felt heavy during the middle weeks
+S017,student,25-34,Finance,3,5,3,4,5,More practice tasks before the final assessment would help
+S018,student,18-24,FinTech,4,5,4,4,4,I would like more detailed rubrics
+S019,student,18-24,FinTech,4,4,2,2,4,The workload felt heavy during the middle weeks
+S020,student,18-24,FinTech,4,4,4,4,4,Feedback arrived quickly and was easy to act on
+S021,student,25-34,Finance,4,4,3,4,4,Group activities improved my confidence
+S022,student,25-34,Business Analytics,4,4,3,4,4,Feedback arrived quickly and was easy to act on
+S023,student,25-34,Business Analytics,2,2,2,1,3,More practice tasks before the final assessment would help
+S024,student,18-24,Business Analytics,2,3,3,3,2,Group activities improved my confidence
+S025,student,25-34,FinTech,4,3,,4,4,More practice tasks before the final assessment would help
+S026,student,25-34,Business Analytics,4,3,3,4,3,
+S027,student,18-24,FinTech,3,3,4,5,4,Feedback arrived quickly and was easy to act on
+S028,student,25-34,Business Analytics,3,5,5,4,4,Group activities improved my confidence
+S029,student,25-34,Finance,4,4,,4,4,More practice tasks before the final assessment would help
+S030,student,18-24,Finance,4,4,2,4,4,Clear explanations and useful examples in class
+S031,student,18-24,FinTech,3,4,4,4,4,
+S032,student,35-44,FinTech,4,3,5,4,4,Clear explanations and useful examples in class
+S033,student,35-44,Business Analytics,4,4,4,5,4,Clear explanations and useful examples in class
+S034,student,25-34,Business Analytics,3,3,4,4,3,More practice tasks before the final assessment would help
+S035,student,18-24,Business Analytics,4,4,5,4,5,Clear explanations and useful examples in class
+S036,student,45+,Business Analytics,4,4,,5,4,Feedback arrived quickly and was easy to act on
+S037,student,25-34,Business Analytics,5,4,4,4,4,I would like more detailed rubrics
+S038,student,25-34,FinTech,3,3,3,3,4,More practice tasks before the final assessment would help
+S039,student,45+,Business Analytics,4,3,4,3,4,
+S040,student,18-24,Business Analytics,5,4,4,4,3,
+S041,student,25-34,FinTech,2,3,3,2,2,Feedback arrived quickly and was easy to act on
+S042,student,18-24,FinTech,3,4,4,4,3,More practice tasks before the final assessment would help
+S043,student,18-24,FinTech,3,3,3,4,4,Clear explanations and useful examples in class
+S044,student,35-44,FinTech,3,3,3,4,3,The workload felt heavy during the middle weeks
+S045,student,18-24,Finance,3,3,3,3,3,The workload felt heavy during the middle weeks
+S046,student,25-34,Finance,2,2,2,2,1,Clear explanations and useful examples in class
+S047,student,25-34,Finance,1,2,3,3,2,
+S048,student,18-24,FinTech,2,4,3,1,2,Feedback arrived quickly and was easy to act on
+S049,student,35-44,FinTech,3,3,3,3,2,Group activities improved my confidence
+S050,student,25-34,Business Analytics,3,3,3,3,4,The workload felt heavy during the middle weeks
+S051,student,25-34,Finance,3,2,2,3,3,Group activities improved my confidence
+S052,student,25-34,Finance,4,4,3,4,4,Feedback arrived quickly and was easy to act on
+S053,student,25-34,Finance,3,4,4,4,3,
+S054,student,25-34,Finance,4,3,3,3,2,Clear explanations and useful examples in class
+S055,student,25-34,FinTech,3,2,2,4,2,Group activities improved my confidence
+S056,student,25-34,FinTech,1,2,3,4,2,I would like more detailed rubrics
+S057,student,25-34,FinTech,4,4,3,4,3,I would like more detailed rubrics
+S058,student,25-34,Finance,3,4,3,4,4,
+S059,student,18-24,Business Analytics,5,5,5,5,5,
+S060,student,35-44,Finance,5,5,,5,5,More practice tasks before the final assessment would help
+S061,student,25-34,Finance,5,5,4,4,4,Feedback arrived quickly and was easy to act on
+S062,student,18-24,Business Analytics,5,5,5,5,5,More practice tasks before the final assessment would help
+S063,student,25-34,FinTech,4,2,2,3,1,Clear explanations and useful examples in class
+S064,student,18-24,Finance,3,4,5,5,3,I would like more detailed rubrics
+S065,student,45+,Finance,4,4,5,4,4,
+S066,student,45+,FinTech,4,3,4,4,4,The workload felt heavy during the middle weeks
+S067,student,18-24,Finance,5,5,5,5,5,
+S068,student,25-34,Finance,5,5,5,5,5,Clear explanations and useful examples in class
+S069,student,35-44,Business Analytics,4,4,4,5,4,I would like more detailed rubrics
+S070,student,18-24,Business Analytics,4,4,5,4,5,Clear explanations and useful examples in class
+S071,student,25-34,Finance,3,3,2,2,4,Group activities improved my confidence
+S072,student,25-34,Finance,3,2,3,4,3,
+S073,student,35-44,Finance,4,4,4,4,5,Feedback arrived quickly and was easy to act on
+S074,student,45+,Business Analytics,3,3,4,4,5,I would like more detailed rubrics
+S075,student,35-44,Finance,3,3,,2,3,I would like more detailed rubrics
+S076,student,25-34,FinTech,3,3,4,4,3,The workload felt heavy during the middle weeks
+S077,student,18-24,Finance,3,3,4,3,4,Feedback arrived quickly and was easy to act on
+S078,student,45+,Finance,4,5,4,4,4,More practice tasks before the final assessment would help
+S079,student,18-24,FinTech,3,3,3,4,5,Group activities improved my confidence
+S080,student,18-24,Business Analytics,3,3,3,3,4,
+S081,student,18-24,Business Analytics,5,4,5,2,3,Feedback arrived quickly and was easy to act on
+S082,student,25-34,FinTech,4,4,3,3,3,Feedback arrived quickly and was easy to act on
+S083,student,25-34,Finance,3,1,3,3,2,More practice tasks before the final assessment would help
+S084,student,18-24,FinTech,4,4,5,5,4,Feedback arrived quickly and was easy to act on
+S085,student,18-24,Finance,5,5,5,5,5,Group activities improved my confidence
+S086,student,25-34,Finance,5,5,3,5,4,I would like more detailed rubrics
+S087,student,25-34,FinTech,3,3,3,2,3,
+S088,student,25-34,Business Analytics,5,5,4,4,2,I would like more detailed rubrics
+S089,student,25-34,Finance,2,3,2,2,3,The workload felt heavy during the middle weeks
+S090,student,35-44,FinTech,1,1,2,3,2,Clear explanations and useful examples in class
+S091,student,45+,Finance,4,3,4,2,4,More practice tasks before the final assessment would help
+S092,student,18-24,Finance,4,3,3,4,4,The workload felt heavy during the middle weeks
+S093,student,45+,FinTech,3,3,3,3,4,Group activities improved my confidence
+S094,student,35-44,Business Analytics,2,3,2,3,2,Feedback arrived quickly and was easy to act on
+S095,student,25-34,FinTech,2,1,2,3,4,Group activities improved my confidence
+S096,student,25-34,Finance,4,4,4,3,3,
+S097,student,25-34,FinTech,4,4,4,3,3,I would like more detailed rubrics
+S098,student,45+,Finance,5,4,4,4,3,Feedback arrived quickly and was easy to act on
+S099,student,18-24,Business Analytics,4,5,5,5,5,
+S100,student,25-34,FinTech,2,4,4,3,2,Feedback arrived quickly and was easy to act on
+S101,student,35-44,FinTech,5,4,4,3,5,Clear explanations and useful examples in class
+S102,student,18-24,Finance,4,4,4,4,4,Group activities improved my confidence
+S103,student,25-34,Finance,4,3,3,3,4,I would like more detailed rubrics
+S104,student,25-34,FinTech,3,3,3,3,3,
+S105,student,35-44,FinTech,4,5,5,4,4,Clear explanations and useful examples in class
+S106,student,18-24,FinTech,3,3,3,4,3,Group activities improved my confidence
+S107,student,25-34,Business Analytics,4,4,4,5,4,
+S108,student,35-44,Business Analytics,4,5,5,4,5,The workload felt heavy during the middle weeks
+S109,student,25-34,Finance,3,3,4,4,5,
+S110,student,18-24,Business Analytics,4,5,3,3,5,Clear explanations and useful examples in class
+S111,student,25-34,FinTech,3,3,,4,3,Clear explanations and useful examples in class
+S112,student,18-24,Finance,5,5,5,5,5,More practice tasks before the final assessment would help
+S113,student,25-34,Business Analytics,5,5,4,4,3,
+S114,student,18-24,Business Analytics,4,3,4,4,4,I would like more detailed rubrics
+S115,student,18-24,Finance,5,4,4,4,3,I would like more detailed rubrics
+S116,student,18-24,Finance,3,5,3,4,5,Clear explanations and useful examples in class
+S117,student,18-24,Finance,3,3,3,4,4,
+S118,student,25-34,Business Analytics,4,5,4,3,5,
+S119,student,18-24,Business Analytics,3,3,1,2,3,Feedback arrived quickly and was easy to act on
+S120,student,25-34,Finance,5,3,4,5,4,
